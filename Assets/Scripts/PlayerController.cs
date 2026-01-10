@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public Rigidbody2D body;
-    public SpriteRenderer render;
+    public Animator animator;
     public float playerSpeed = 5;
     public float jumpHeight = 10;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,27 +19,32 @@ public class PlayerController : MonoBehaviour
         playerMovementHandler();
     }
 
+    bool facingRight = true;
     void playerMovementHandler()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame) // JUMP
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpHeight);
         }
 
-        if (Keyboard.current.dKey.isPressed) // LEFT, RIGHT
+        if (Keyboard.current.dKey.isPressed && !facingRight)
         {
             body.linearVelocity = new Vector2(playerSpeed, body.linearVelocity.y);
+            flip();
         }
-        else if (Keyboard.current.aKey.isPressed)
+        else if (Keyboard.current.aKey.isPressed && facingRight)
         {
             body.linearVelocity = new Vector2(-playerSpeed, body.linearVelocity.y);
+            flip();
         }
-
-        spriteAnimationHandler();
     }
 
-    void spriteAnimationHandler()
+    void flip()
     {
+        facingRight = !facingRight;
 
+        Vector3 scale = transform.localScale;
+        scale.x *= -1;
+        transform.localScale = scale;
     }
 }
